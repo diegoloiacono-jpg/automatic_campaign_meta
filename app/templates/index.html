@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Campaigns — Meta Campaign Manager{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Campaigns</h1>
+  <a href="/campaigns/new" class="btn btn-primary">+ New Campaign</a>
+</div>
+
+{% if campaigns %}
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Objective</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in campaigns %}
+    <tr>
+      <td>{{ c["name"] }}</td>
+      <td>{{ c["objective"] }}</td>
+      <td><span class="badge badge-{{ c['effective_status'] | lower }}">{{ c["effective_status"] }}</span></td>
+      <td>
+        <a href="/adsets?campaign_id={{ c['id'] }}" class="btn btn-sm">View Ad Sets</a>
+        <a href="/adsets/new?campaign_id={{ c['id'] }}" class="btn btn-sm btn-secondary">+ Ad Set</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No campaigns yet. <a href="/campaigns/new">Create your first one.</a></p>
+{% endif %}
+{% endblock %}

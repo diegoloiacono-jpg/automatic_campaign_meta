@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Ad Sets — {{ campaign_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="/">Campaigns</a> / {{ campaign_name }}</p>
+    <h1>Ad Sets</h1>
+  </div>
+  <a href="/adsets/new?campaign_id={{ campaign_id }}" class="btn btn-primary">+ New Ad Set</a>
+</div>
+
+{% if adsets %}
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Optimization Goal</th>
+      <th>Daily Budget</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in adsets %}
+    <tr>
+      <td>{{ s["name"] }}</td>
+      <td>{{ s["optimization_goal"] }}</td>
+      <td>{{ "%.2f"|format(s["daily_budget"] / 100) }} EUR</td>
+      <td><span class="badge badge-{{ s['status'] | lower }}">{{ s["status"] }}</span></td>
+      <td>
+        <a href="/ads?adset_id={{ s['id'] }}" class="btn btn-sm">View Ads</a>
+        <a href="/ads/new?adset_id={{ s['id'] }}" class="btn btn-sm btn-secondary">+ Ad</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No ad sets yet. <a href="/adsets/new?campaign_id={{ campaign_id }}">Create your first one.</a></p>
+{% endif %}
+{% endblock %}

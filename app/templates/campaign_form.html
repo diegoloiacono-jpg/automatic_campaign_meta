@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}New Campaign — Meta Campaign Manager{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>New Campaign</h1>
+  <a href="/" class="btn btn-sm">Back to Campaigns</a>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/campaigns/new" class="form-card">
+  <div class="form-group">
+    <label for="name">Campaign Name</label>
+    <input type="text" id="name" name="name" required placeholder="e.g. Summer Sale 2026" />
+  </div>
+
+  <div class="form-group">
+    <label for="objective">Objective</label>
+    <select id="objective" name="objective" required>
+      {% for obj in objectives %}
+      <option value="{{ obj }}">{{ obj.replace("OUTCOME_", "").replace("_", " ").title() }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="buying_type">Buying Type</label>
+    <select id="buying_type" name="buying_type" required>
+      <option value="AUCTION">Auction</option>
+      <option value="RESERVED">Reservation</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Special Ad Categories</label>
+    <small>Declare any regulated categories that apply to your ads. Select "None" if none apply.</small>
+    <div class="checkbox-group">
+      {% for cat in special_ad_categories %}
+      <label class="checkbox-label">
+        <input type="checkbox" name="special_ad_categories" value="{{ cat }}" />
+        {{ cat.replace("_", " ").title() }}
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="is_adset_budget_sharing_enabled">Ad Set Budget Sharing</label>
+    <select id="is_adset_budget_sharing_enabled" name="is_adset_budget_sharing_enabled" required>
+      <option value="false">Disabled — each ad set manages its own budget</option>
+      <option value="true">Enabled — ad sets share 20% of budget to optimise performance</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <option value="PAUSED">Paused (recommended)</option>
+      <option value="ACTIVE">Active</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Create Campaign</button>
+</form>
+{% endblock %}
